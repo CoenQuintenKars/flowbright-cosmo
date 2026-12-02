@@ -279,7 +279,7 @@ body.uit main,body.uit footer,body.uit header .seg,body.uit header [data-a=expor
  <input type="file" id="imp" accept=".json,application/json" hidden>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 <script>
 const root=document.documentElement;
@@ -603,7 +603,9 @@ const AUTH_TXT={in:{h:'Inloggen',btn:'Inloggen',pw:true},up:{h:'Account aanmaken
  reset:{h:'Wachtwoord vergeten',btn:'Stuur resetlink',pw:false},nieuw:{h:'Nieuw wachtwoord',btn:'Wachtwoord opslaan',pw:true,noMail:true}};
 let sb=null,started=false,authMode='in';
 const HASH=new URLSearchParams(location.hash.slice(1));
-const RECOVERY=HASH.get('type')==='recovery';
+const INVITE=HASH.get('type')==='invite';
+const RECOVERY=HASH.get('type')==='recovery'||INVITE; // uitnodiging: eerst een eigen wachtwoord kiezen
+if(INVITE){AUTH_TXT.nieuw.h='Welkom! Kies je wachtwoord'}
 function authMsg(t,ok){AMSG.textContent=t||'';AMSG.className='auth-msg'+(ok?' ok':'')}
 function setAuthMode(m){authMode=m;const c=AUTH_TXT[m];
  document.getElementById('auth-h').textContent=c.h;document.getElementById('auth-go').textContent=c.btn;
